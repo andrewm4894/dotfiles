@@ -16,3 +16,16 @@ if [ -n "$ANTHROPIC_API_KEY" ]; then
 else
     echo "Warning: ANTHROPIC_API_KEY not found. Please run 'claude login' manually."
 fi
+
+# Install OpenAI Codex CLI
+echo "Installing OpenAI Codex CLI..."
+npm install -g @openai/codex
+
+# Login to Codex (will use ChatGPT account or OPENAI_API_KEY)
+if [ -n "$OPENAI_API_KEY" ]; then
+    echo "Setting up Codex with API key..."
+    export OPENAI_API_KEY="$OPENAI_API_KEY"
+    echo "Codex setup complete! API key configured."
+else
+    echo "Warning: OPENAI_API_KEY not found. Run 'codex' manually to login with ChatGPT account."
+fi
